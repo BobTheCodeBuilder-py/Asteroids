@@ -4,7 +4,7 @@ import random
 
 pg.init()
 
-size_coeficient = 110
+size_coeficient = 80
 if size_coeficient < 50:
     size_coeficient=50
 if size_coeficient > 110:
@@ -124,7 +124,7 @@ def space_clicked(x, y):
     mouse_pos = pg.mouse.get_pos()
     mouse_buttons = pg.mouse.get_pressed()
     rect1 = pg.Rect(x, y, 90, 30)
-    if mouse_buttons[0] and rect1.collidepoint(mouse_pos):
+    if mouse_buttons[0]: #and rect1.collidepoint(mouse_pos):
         space = 1
 
 def draw_pause_button(x, y, pause):
@@ -294,6 +294,10 @@ while loop:
             break
         if event.type == pg.MOUSEBUTTONDOWN:
             pause_button_clicked(size[0]-50, size[1]-50, event)
+        if event.type == pg.KEYDOWN:
+            if event.key == pg.K_ESCAPE:
+                loop = False
+                break
 
     keys = pg.key.get_pressed()
     window.fill(BLACK)
